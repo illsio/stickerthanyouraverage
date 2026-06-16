@@ -1,0 +1,50 @@
+{
+  "app": {
+    "title": "FCSP STICKERS",
+    "counter": "{count} Sticker"
+  },
+  "search": {
+    "placeholder": "Suche nach Titel, Tags, Fanclub…",
+    "loading": "Suche…",
+    "results": "Suchergebnisse",
+    "found": "{count} gefunden",
+    "noResults": "Keine Sticker gefunden für \"{query}\""
+  },
+  "sections": {
+    "newest": "Neueste",
+    "mostLoved": "Most Loved",
+    "iLike": "I Like",
+    "myStickers": "Eigene"
+  },
+  "feed": {
+    "total": "{count} insgesamt",
+    "mostLovedDesc": "Beliebteste Sticker",
+    "myLikesDesc": "Deine gelikten Sticker",
+    "myStickersDesc": "Deine hochgeladenen Sticker",
+    "empty": "Noch keine Sticker. Lade den ersten hoch!",
+    "noLikes": "Noch keine Likes.",
+    "noMyLikes": "Du hast noch keine Sticker gelikt.",
+    "noMyStickers": "Du hast noch keine Sticker hochgeladen.",
+    "loadingMore": "Lade mehr…"
+  },
+  "card": {
+    "fanclub": "Fanclub: {name}",
+    "uploader": "Uploader: {name}",
+    "anonymous": "anonym",
+    "upvote": "Upvote",
+    "loginToUpvote": "Zum Upvoten einloggen",
+    "loginToComment": "Zum Kommentieren einloggen.",
+    "commentPlaceholder": "Kommentar schreiben…",
+    "send": "Senden"
+  },
+  "detail": {
+    "loading": "Lade Sticker…",
+    "notFound": "Sticker nicht gefunden",
+    "uploaded": "Hochgeladen: {date}",
+    "comments": "Kommentare"
+  },
+  "wall": {
+    "loading": "Lade Wand…"
+  }
+}
+

@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id           String    @id @default(uuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(user)
+  createdAt    DateTime  @default(now())
+
+  stickers Sticker[]
+  upvotes  Upvote[]
+  comments Comment[]
+}
+
+model Sticker {
+  id            String   @id @default(uuid())
+  url           String
+  thumbnailUrl  String?
+  filename      String
+  objectKey     String   @unique
+  mimeType      String
+  size          Int
+  title         String?
+  tags          String[] @default([])
+  fanclub       String?
+  uploaderId    String?
+  uploader      User?    @relation(fields: [uploaderId], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now())
+
+  upvotes  Upvote[]
+  comments Comment[]
+
+  @@index([createdAt])
+  @@index([id])
+}
+
+model Upvote {
+  id        String   @id @default(uuid())
+  stickerId String
+  sticker   Sticker  @relation(fields: [stickerId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([stickerId, userId])
+  @@index([stickerId])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  stickerId String
+  sticker   Sticker  @relation(fields: [stickerId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([stickerId])
+}

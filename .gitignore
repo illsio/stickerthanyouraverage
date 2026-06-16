@@ -37,3 +37,12 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Env files
+.env
+.env.local
+backend/.env
+
+# Backend
+backend/node_modules
+backend/generated
